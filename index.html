@@ -164,6 +164,39 @@ body{font-family:'EB Garamond',Georgia,serif;background:#F2EDE8;color:#111111;-w
 .contact-card-value:hover{color:var(--orange)}
 .booking-note{font-family:var(--sans);font-size:11px;color:var(--lgray);line-height:1.6;font-style:italic}
 
+/* ── ENQUIRY ─────────────────────────────────────────────────────── */
+.enquiry{padding:6rem 0;background:var(--cream);border-top:.5px solid var(--border)}
+.enquiry-header{max-width:720px;margin:0 auto 3.5rem;text-align:center}
+.enquiry-header .t-label{margin-bottom:1.2rem}
+.enquiry-headline{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:400;line-height:1.2;letter-spacing:-.01em;color:var(--ink);margin-bottom:1rem}
+.enquiry-sub{font-family:var(--serif);font-size:1.1rem;line-height:1.65;color:var(--gray);font-style:italic}
+
+.enquiry-form{max-width:720px;margin:0 auto;background:#FFFFFF;border:.5px solid var(--border);border-top:3px solid var(--orange);padding:3rem 3rem 2.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem}
+.form-group{margin-bottom:1.25rem;display:flex;flex-direction:column}
+.form-row .form-group{margin-bottom:0}
+.form-label{font-family:var(--cond);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lgray);margin-bottom:.5rem}
+.form-input,.form-select,.form-textarea{
+  font-family:var(--serif);font-size:1rem;line-height:1.5;color:var(--ink);
+  background:var(--cream);border:.5px solid var(--border);border-radius:0;
+  padding:.85rem 1rem;width:100%;transition:border-color .2s,background .2s;
+  -webkit-appearance:none;appearance:none
+}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--lgray);font-style:italic}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--orange);background:#FFFFFF}
+.form-select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23888880' d='M6 8 0 0h12z'/></svg>");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem;cursor:pointer}
+.form-textarea{min-height:140px;resize:vertical;font-family:var(--serif)}
+
+.form-submit{
+  font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--orange);color:#FFF8F0;border:none;cursor:pointer;
+  padding:14px 36px;margin-top:.5rem;transition:background .2s
+}
+.form-submit:hover{background:var(--orange-d)}
+.form-submit:disabled{background:var(--lgray);cursor:wait}
+.form-foot{font-family:var(--sans);font-size:11px;color:var(--lgray);line-height:1.6;margin-top:1.5rem;font-style:italic;text-align:center}
+.success-msg{display:none;background:var(--orange-p);border:.5px solid var(--orange);padding:1.5rem;margin-top:1rem;font-family:var(--serif);font-size:1.05rem;line-height:1.6;color:var(--orange-t);text-align:center}
+
 /* ── FOOTER ──────────────────────────────────────────────────────── */
 .footer{padding:2rem 0;border-top:.5px solid var(--border);background:var(--stone)}
 .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
@@ -192,12 +225,15 @@ body{font-family:'EB Garamond',Georgia,serif;background:#F2EDE8;color:#111111;-w
   .session-block{grid-template-columns:1fr}
   .sb-left{border-right:none;border-bottom:.5px solid var(--border)}
   .principles-grid{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr;gap:0}
+  .form-row .form-group{margin-bottom:1.25rem}
+  .enquiry-form{padding:2rem 1.5rem}
 }
 @media(max-width:560px){
   .hero-left{padding:3rem 1.5rem 2.5rem}
   .hero-right{padding:3rem 1.5rem 2.5rem}
   .principles-grid{grid-template-columns:1fr}
-  .the-day,.principles,.who,.booking{padding:4rem 0}
+  .the-day,.principles,.who,.booking,.enquiry{padding:4rem 0}
 }
 </style>
 </head>
@@ -210,7 +246,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:#F2EDE8;color:#111111;-w
       <span>Phnom Penh Ad School</span> &nbsp;/&nbsp; The Copy Shop
     </a>
     <span class="nav-title">The Copy Shop</span>
-    <a href="#booking" class="nav-cta">Book a session</a>
+    <a href="#enquiry" class="nav-cta">Enquire</a>
   </div>
 </nav>
 
@@ -226,7 +262,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:#F2EDE8;color:#111111;-w
         <p class="hero-subtitle">Surprising copy &mdash;<br>from brief to headline.</p>
         <div class="hero-actions">
           <a href="#the-day" class="btn-primary">See the day</a>
-          <a href="#booking" class="btn-outline">Book a session</a>
+          <a href="#enquiry" class="btn-outline">Enquire about a session</a>
         </div>
       </div>
       <div class="hero-left-foot">
@@ -468,7 +504,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:#F2EDE8;color:#111111;-w
           <div class="sb-exercise">Lunch</div>
         </div>
         <div class="sb-right">
-          <p class="sb-title">Talk about anything except the brief.</p>
+          <p class="sb-title">Eat properly. Talk about anything except the brief.</p>
         </div>
       </div>
 
@@ -479,11 +515,11 @@ body{font-family:'EB Garamond',Georgia,serif;background:#F2EDE8;color:#111111;-w
           <div class="sb-time">13:30 &mdash; 20 MINS</div>
           <div class="sb-num">09</div>
           <div class="sb-exercise">T-Bar Format</div>
-          <div class="sb-tactic">Concept clarity</div>
+          <div class="sb-tactic">Idea presentation</div>
         </div>
         <div class="sb-right">
-          <p class="sb-title">&ldquo;Make your idea understandable to anyone.&rdquo;</p>
-          <p class="sb-body">A T-Bar has two parts: the visual idea on one side, the headline and copy on the other. The two must work together &mdash; neither should be able to exist without the other. Participants draw their concept (stick figures are fine) and write their headline and paragraph alongside it. The T-Bar is the first real test of whether the headline and the idea are genuinely the same thing or just neighbouring thoughts.</p>
+          <p class="sb-title">&ldquo;If you can&rsquo;t explain your idea in one breath, you don&rsquo;t have an idea yet.&rdquo;</p>
+          <p class="sb-body">A folded sheet. Top half: the headline and the paragraph. Bottom half: a single line about why it works for the brief. No design. No layout polish. Just the thinking, set up to be defended in less than ninety seconds. The form of the page disciplines the form of the thought.</p>
         </div>
       </div>
 
@@ -495,9 +531,8 @@ body{font-family:'EB Garamond',Georgia,serif;background:#F2EDE8;color:#111111;-w
           <div class="sb-tactic">Structured feedback</div>
         </div>
         <div class="sb-right">
-          <p class="sb-title">&ldquo;You are not here to impress. You are here to make each other better.&rdquo;</p>
-          <p class="sb-body">Pairs. Each person presents their T-Bar for two to three minutes. Their partner gives exactly one Rose &mdash; something that genuinely works &mdash; one Thorn &mdash; a specific place where the copy could be clearer, truer, or more interesting &mdash; and one Bud &mdash; not a rewrite, just a direction for growth. Written on sticky notes in the correct colours. Pairs rotate for a second round if time allows.</p>
-          <p class="sb-quote">&ldquo;If you can&rsquo;t find a Thorn, ask: &lsquo;What would a kind but honest friend say?&rsquo;&rdquo;</p>
+          <p class="sb-title">&ldquo;Kind. Specific. Useful. Pick all three.&rdquo;</p>
+          <p class="sb-body">Pairs swap T-Bars. Each reader writes three notes: one Rose (the strongest line), one Thorn (the one that doesn&rsquo;t earn its place), one Bud (a half-formed idea worth chasing further). Two minutes per piece. The structure protects both writers. Nobody gets vague praise. Nobody gets demolished. Everyone gets useful.</p>
         </div>
       </div>
 
@@ -508,7 +543,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:#F2EDE8;color:#111111;-w
           <div class="sb-exercise">Break</div>
         </div>
         <div class="sb-right">
-          <p class="sb-title">Tea, water, stretch. Don&rsquo;t check your phone unless you have to.</p>
+          <p class="sb-title">A pause. A drink. A different room for fifteen minutes.</p>
         </div>
       </div>
 
@@ -517,11 +552,11 @@ body{font-family:'EB Garamond',Georgia,serif;background:#F2EDE8;color:#111111;-w
           <div class="sb-time">14:50 &mdash; 20 MINS</div>
           <div class="sb-num">11</div>
           <div class="sb-exercise">Revision</div>
-          <div class="sb-tactic">Deliberate change</div>
+          <div class="sb-tactic">Honest rewriting</div>
         </div>
         <div class="sb-right">
-          <p class="sb-title">&ldquo;The goal is not perfection. The goal is progress.&rdquo;</p>
-          <p class="sb-body">Take the feedback that felt most true &mdash; probably the Bud. Change at least two words in the headline. Change at least one sentence in the paragraph &mdash; or add one small, specific detail. Write the before and after on a single sheet. If the after is identical to the before, something hasn&rsquo;t been listened to. Even a small change can make a big difference. Trust the process.</p>
+          <p class="sb-title">&ldquo;Writing is rewriting. Everything before that is a draft.&rdquo;</p>
+          <p class="sb-body">Twenty minutes of solo work. The headline gets rewritten with the thorn in mind. The paragraph gets rewritten with the bud in mind. Sometimes the change is one word. Sometimes it&rsquo;s the whole approach. The point is not to fix everything. It is to choose the one revision that matters most and commit to it fully.</p>
         </div>
       </div>
 
@@ -530,11 +565,11 @@ body{font-family:'EB Garamond',Georgia,serif;background:#F2EDE8;color:#111111;-w
           <div class="sb-time">15:10 &mdash; 30 MINS</div>
           <div class="sb-num">12</div>
           <div class="sb-exercise">Before &amp; after showcase</div>
-          <div class="sb-tactic">Group share</div>
+          <div class="sb-tactic">Public progress</div>
         </div>
         <div class="sb-right">
-          <p class="sb-title">&ldquo;This is a celebration of learning, not a competition.&rdquo;</p>
-          <p class="sb-body">Each participant stands and reads their original headline and paragraph. Then their revised version. The room gives one Rose &mdash; something that improved &mdash; and one Bud &mdash; one more small suggestion for next time. No Thorn here. The before-and-after is the clearest evidence of what one day can do. The room sees it for themselves.</p>
+          <p class="sb-title">&ldquo;Progress made visible is progress made permanent.&rdquo;</p>
+          <p class="sb-body">Each participant pins their first draft and their final draft side by side on the wall. Two minutes per person to read out the change and explain why. No defensiveness. No excessive modesty. Just the work, before and after, for the room to see. The point is not who wrote the cleverest copy. The point is who took their own first draft seriously enough to fight with it.</p>
         </div>
       </div>
 
@@ -543,11 +578,23 @@ body{font-family:'EB Garamond',Georgia,serif;background:#F2EDE8;color:#111111;-w
           <div class="sb-time">15:40 &mdash; 15 MINS</div>
           <div class="sb-num">13</div>
           <div class="sb-exercise">Who, What, When</div>
-          <div class="sb-tactic">Commitment to action</div>
+          <div class="sb-tactic">Promise to yourself</div>
         </div>
         <div class="sb-right">
-          <p class="sb-title">&ldquo;The best workshop in the world is useless if nothing changes on Monday.&rdquo;</p>
-          <p class="sb-body">One specific promise. Not &lsquo;try harder&rsquo; &mdash; something like &lsquo;I will write eight headlines before choosing one&rsquo; or &lsquo;I will ask my team what they assume about the audience.&rsquo; Written on a sticky note. Shared aloud. Checked for specificity: could you start it tomorrow? Three columns on the wall: Who / What / When. The action stays there. So does the accountability.</p>
+          <p class="sb-title">&ldquo;A workshop that doesn&rsquo;t change next week is just a nice afternoon.&rdquo;</p>
+          <p class="sb-body">One private sentence on a card: <em>By when, I will write a piece of copy in this manner, on this brief.</em> Folded. Pocketed. Not shared with the room. Not enforced by the facilitator. The discipline is the reader&rsquo;s own. The intent is to leave the room having quietly committed to writing one thing differently next week.</p>
+        </div>
+      </div>
+
+      <div class="session-block session-block-pm reveal">
+        <div class="sb-left">
+          <div class="sb-time">15:55 &mdash; 5 MINS</div>
+          <div class="sb-num"></div>
+          <div class="sb-exercise">Close</div>
+        </div>
+        <div class="sb-right">
+          <p class="sb-title">A sentence each. Then we go.</p>
+          <p class="sb-body">Around the room: the one thing each person is taking with them. No summing up from the facilitator. No homework. The day ends on time, every time.</p>
         </div>
       </div>
 
@@ -556,40 +603,32 @@ body{font-family:'EB Garamond',Georgia,serif;background:#F2EDE8;color:#111111;-w
 </section>
 
 <!-- PRINCIPLES -->
-<section class="principles" id="principles">
+<section class="principles">
   <div class="site">
     <div class="principles-header reveal">
-      <p class="t-label">Key reminders</p>
-      <h2 class="principles-headline">What participants take home &mdash; beyond the copy they wrote.</h2>
+      <p class="t-label">The principles behind the day</p>
+      <h2 class="principles-headline">Five quiet convictions that shape every exercise.</h2>
     </div>
     <div class="principles-grid">
       <div class="principle-card reveal">
         <div class="principle-num">01</div>
-        <p class="principle-text"><strong>Don&rsquo;t over-promise.</strong> The reader is intelligent. Exaggeration loses trust faster than silence.</p>
+        <p class="principle-text"><strong>Honesty over cleverness.</strong>The cleverest line that misreads the reader is worse than a plain line that respects them.</p>
       </div>
       <div class="principle-card reveal reveal-delay-1">
         <div class="principle-num">02</div>
-        <p class="principle-text"><strong>Write as you would speak to someone you respect.</strong> Not a boss. Not a stranger. A friend you don&rsquo;t want to bore.</p>
+        <p class="principle-text"><strong>Volume before judgement.</strong>The quickest way to a good idea is through eight bad ones, written without permission to stop.</p>
       </div>
       <div class="principle-card reveal reveal-delay-2">
         <div class="principle-num">03</div>
-        <p class="principle-text"><strong>If you can&rsquo;t say it simply, you haven&rsquo;t understood it yet.</strong> Complexity is not sophistication. It is usually confusion in disguise.</p>
+        <p class="principle-text"><strong>The reader is not stupid.</strong>Write as if you respect them. Not down to. Not over. Across.</p>
       </div>
-      <div class="principle-card reveal">
+      <div class="principle-card reveal reveal-delay-3">
         <div class="principle-num">04</div>
-        <p class="principle-text"><strong>Read your copy aloud.</strong> If it sounds false, change it. The ear is a better editor than the eye.</p>
-      </div>
-      <div class="principle-card reveal reveal-delay-1">
-        <div class="principle-num">05</div>
-        <p class="principle-text"><strong>The first draft is you telling yourself the idea.</strong> The second draft is you telling the reader. They are not the same document.</p>
-      </div>
-      <div class="principle-card reveal reveal-delay-2">
-        <div class="principle-num">06</div>
-        <p class="principle-text"><strong>Surprise is not a shout.</strong> It&rsquo;s a small, true detail the reader didn&rsquo;t expect but instantly recognises as their own.</p>
+        <p class="principle-text"><strong>Feedback is a structure.</strong>Rose, Thorn, Bud is not a niceness. It is a discipline that protects both the writer and the work.</p>
       </div>
       <div class="principle-card reveal">
-        <div class="principle-num">07</div>
-        <p class="principle-text"><strong>Better to be clear than clever.</strong> Better to be honest than fast. But try &mdash; always &mdash; to be both.</p>
+        <div class="principle-num">05</div>
+        <p class="principle-text"><strong>Monday is the test.</strong>If the work doesn&rsquo;t change next week&rsquo;s writing, the day was a nice afternoon. We aim higher than that.</p>
       </div>
     </div>
   </div>
@@ -627,7 +666,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:#F2EDE8;color:#111111;-w
         <p class="t-label">Book a session</p>
         <h2 class="booking-headline">One day. One brief. Work you&rsquo;ll use on Monday.</h2>
         <p>Sessions run weekly from July 2026 in Phnom Penh. Individual bookings and exclusive team sessions are both available. All the detail you need is to the right.</p>
-        <p>If you have a question before committing &mdash; about the brief, the format, whether this is right for your team &mdash; write to us. The conversation starts before the commitment.</p>
+        <p>If you have a question before committing &mdash; about the brief, the format, whether this is right for your team &mdash; <a href="#enquiry" style="color:var(--orange-d);text-decoration:none;font-weight:500">send us an enquiry below</a>. The conversation starts before the commitment.</p>
         <p>The Copy Shop is a product of Phnom Penh Ad School. For information on the school&rsquo;s other programmes &mdash; <a href="https://www.phnompenhadschool.com" style="color:var(--orange-d);text-decoration:none;font-weight:500">The Creativity Barn</a> and <a href="https://www.phnompenhadschool.com" style="color:var(--orange-d);text-decoration:none;font-weight:500">The Creative Bento&trade;</a> &mdash; visit the school site.</p>
       </div>
 
@@ -683,6 +722,75 @@ body{font-family:'EB Garamond',Georgia,serif;background:#F2EDE8;color:#111111;-w
   </div>
 </section>
 
+<!-- ENQUIRY -->
+<section class="enquiry" id="enquiry">
+  <div class="site">
+
+    <div class="enquiry-header reveal">
+      <p class="t-label">Enquire</p>
+      <h2 class="enquiry-headline">The conversation starts before the commitment.</h2>
+      <p class="enquiry-sub">Whether you&rsquo;re booking a seat, asking about a team session, or simply curious whether this is right for your people &mdash; write to us. No pitch from our end either.</p>
+    </div>
+
+    <form id="enquiry-form" class="enquiry-form reveal reveal-delay-1" action="https://formspree.io/f/xnjwbopp" method="POST">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="enq-first">First name</label>
+          <input type="text" id="enq-first" name="first_name" class="form-input" placeholder="First name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="enq-last">Last name</label>
+          <input type="text" id="enq-last" name="last_name" class="form-input" placeholder="Last name" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="enq-email">Email address</label>
+        <input type="email" id="enq-email" name="email" class="form-input" placeholder="you@yourdomain.com" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="enq-phone">WhatsApp / Telegram (optional)</label>
+        <input type="tel" id="enq-phone" name="phone" class="form-input" placeholder="+855 ...">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="enq-type">Type of enquiry</label>
+        <select id="enq-type" name="enquiry_type" class="form-select" required>
+          <option value="" disabled selected>Select an option</option>
+          <option value="Individual seat">Individual seat &mdash; mixed weekly session</option>
+          <option value="Team session">Team session &mdash; exclusive booking for our team</option>
+          <option value="Question first">A question first &mdash; not yet ready to book</option>
+          <option value="Brief discussion">A real brief I&rsquo;d like to discuss</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="enq-message">Your message</label>
+        <textarea id="enq-message" name="message" class="form-textarea" placeholder="Tell us a little about what you write, what you&rsquo;d like to get from the day, and any questions you have. The more honest the brief, the more useful the conversation." required></textarea>
+      </div>
+
+      <!-- Hidden meta sent to Formspree, delivered to hello@phnompenhadschool.com -->
+      <input type="hidden" name="_subject" value="Copy Shop Enquiry">
+      <!-- Honeypot: bots fill this; humans do not. Formspree drops submissions where this is filled. -->
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+      <button type="submit" class="form-submit" id="enq-submit">Send enquiry</button>
+
+      <div class="success-msg" id="enq-success">
+        Thank you. Your enquiry is on its way to us. We&rsquo;ll be in touch within three working days.
+      </div>
+
+      <p class="form-foot">
+        Your message will reach Hisham at <strong>hello@phnompenhadschool.com</strong>. We don&rsquo;t share contact details with anyone, ever.
+      </p>
+
+    </form>
+
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer class="footer">
   <div class="site">
@@ -701,6 +809,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:#F2EDE8;color:#111111;-w
 </footer>
 
 <script>
+/* Reveal-on-scroll observer */
 const obs = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
@@ -708,11 +817,57 @@ const obs = new IntersectionObserver(entries => {
 }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
+/* Smooth scroll for in-page anchors */
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
     const t = document.querySelector(a.getAttribute('href'));
     if(t){ e.preventDefault(); t.scrollIntoView({ behavior:'smooth', block:'start' }); }
   });
+});
+
+/* Enquiry form: AJAX submission so the user stays on the page after sending. */
+const enqForm    = document.getElementById('enquiry-form');
+const enqSubmit  = document.getElementById('enq-submit');
+const enqSuccess = document.getElementById('enq-success');
+
+enqForm.addEventListener('submit', async function(e){
+  e.preventDefault();
+  enqSubmit.textContent = 'Sending…';
+  enqSubmit.disabled = true;
+
+  try {
+    const data = new FormData(enqForm);
+    const res = await fetch(enqForm.action, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if(res.ok){
+      enqForm.reset();
+      enqSuccess.style.display = 'block';
+      enqSubmit.textContent = 'Sent';
+      enqSubmit.style.display = 'none';
+    } else {
+      const json = await res.json().catch(() => ({}));
+      const msg  = (json && json.errors && json.errors.length)
+                 ? json.errors.map(x => x.message).join(', ')
+                 : 'Something went wrong. Please email us directly at hello@phnompenhadschool.com.';
+      enqSuccess.style.display = 'block';
+      enqSuccess.style.background = '#FFF8F0';
+      enqSuccess.style.borderColor = '#C94A1F';
+      enqSuccess.textContent = msg;
+      enqSubmit.disabled = false;
+      enqSubmit.textContent = 'Send enquiry';
+    }
+  } catch(err){
+    enqSuccess.style.display = 'block';
+    enqSuccess.style.background = '#FFF8F0';
+    enqSuccess.style.borderColor = '#C94A1F';
+    enqSuccess.textContent = 'Network error. Please email us directly at hello@phnompenhadschool.com.';
+    enqSubmit.disabled = false;
+    enqSubmit.textContent = 'Send enquiry';
+  }
 });
 </script>
 
