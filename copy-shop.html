@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Copy Shop — Phnom Penh Ad School</title>
+<meta name="description" content="A one-day copywriting workshop for people who write. Thirteen exercises in a single day. Read the canon. Write to a brief. Defend the line. Twice weekly from March 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'EB Garamond',Georgia,serif;background:#FDFAF7;color:#111;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{
+  --orange:#C94A1F;--orange-d:#993C1D;--orange-p:#FFF0E8;
+  --ink:#111;--gray:#555550;--lgray:#888880;
+  --cream:#FDFAF7;--stone:#F2EDE8;--dark:#1A1208;
+  --border:#E0D8D0;
+  --serif:'EB Garamond',Georgia,serif;
+  --sans:'Barlow',sans-serif;
+  --cond:'Barlow Condensed',sans-serif;
+}
+.site{max-width:1200px;margin:0 auto;padding:0 2rem}
+.site-md{max-width:960px;margin:0 auto;padding:0 2rem}
+.t-label{font-family:var(--cond);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+a{color:inherit}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(253,250,247,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:.5px solid var(--border)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:58px}
+.nav-logo{font-family:var(--cond);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-family:var(--sans);font-size:13px;color:var(--gray);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--orange)}
+.nav-cta{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--orange);text-decoration:none;border:1px solid var(--orange);padding:7px 18px;transition:all .2s}
+.nav-cta:hover{background:var(--orange);color:#FFF8F0}
+
+/* HERO */
+.hero{min-height:92vh;background:var(--cream);display:flex;flex-direction:column;justify-content:center;padding-top:58px;position:relative;overflow:hidden;border-bottom:.5px solid var(--border)}
+.hero-ornament{position:absolute;top:10%;right:-10%;width:40vw;height:40vw;background:radial-gradient(circle,rgba(201,74,31,.06) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.hero-inner{max-width:1200px;margin:0 auto;padding:4rem 2rem;width:100%;position:relative;z-index:1}
+.hero-eyebrow{font-family:var(--cond);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:2rem;opacity:0;animation:fadeUp .8s ease .2s forwards}
+.hero-headline{font-family:var(--serif);font-size:clamp(2.8rem,6.5vw,6rem);font-weight:400;line-height:1.05;color:var(--ink);letter-spacing:-.02em;max-width:18ch;margin-bottom:2rem;opacity:0;animation:fadeUp .9s ease .4s forwards}
+.hero-headline em{font-style:italic;color:var(--orange)}
+.hero-sub{font-family:var(--serif);font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.7;color:var(--gray);max-width:58ch;margin-bottom:2.5rem;opacity:0;animation:fadeUp .9s ease .6s forwards}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .9s ease .8s forwards}
+.btn-primary{display:inline-block;background:var(--orange);color:#FFF8F0;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.06em;padding:14px 32px;text-decoration:none;transition:background .2s}
+.btn-primary:hover{background:var(--orange-d)}
+.btn-ghost{display:inline-block;color:var(--gray);font-family:var(--sans);font-size:13px;padding:14px 0;text-decoration:none;border-bottom:1px solid var(--border);transition:color .2s,border-color .2s}
+.btn-ghost:hover{color:var(--orange);border-color:var(--orange)}
+.hero-chips{margin-top:3rem;display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .9s ease 1s forwards}
+.chip{font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);padding:8px 14px;border:.5px solid var(--border);background:#FFF;border-radius:999px}
+.chip strong{color:var(--orange);font-weight:700}
+
+/* COHORT BAR */
+.cohort-bar{background:var(--orange);color:#FFF8F0;padding:1.4rem 2rem;text-align:center}
+.cohort-bar .t-label{color:#FFF8F0;margin-right:1rem}
+.cohort-bar strong{font-family:var(--serif);font-size:clamp(1rem,2vw,1.15rem);font-weight:400;letter-spacing:.01em}
+.cohort-bar a{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#FFF8F0;border-bottom:1px solid #FFF8F0;padding-bottom:1px;margin-left:1rem;text-decoration:none}
+
+/* POSITIONING */
+.positioning{padding:7rem 0;border-bottom:.5px solid var(--border)}
+.positioning-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.positioning-left .t-label{margin-bottom:1.5rem}
+.positioning-headline{font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;line-height:1.18;letter-spacing:-.01em;color:var(--ink)}
+.positioning-right{padding-top:3.5rem}
+.positioning-right p{font-family:var(--serif);font-size:1.1rem;line-height:1.82;color:var(--gray);margin-bottom:1.5rem}
+.positioning-right p:last-child{margin-bottom:0}
+.positioning-right strong{color:var(--ink);font-weight:500}
+.pull-quote{border-left:3px solid var(--orange);padding:.6rem 0 .6rem 1.5rem;margin:2rem 0}
+.pull-quote p{font-family:var(--serif);font-size:1.2rem;line-height:1.6;font-style:italic;color:var(--ink)}
+.pull-quote .cite{font-family:var(--sans);font-size:12px;color:var(--lgray);margin-top:.5rem;font-style:normal}
+
+/* PRINCIPLES */
+.principles{padding:7rem 0;background:var(--stone);border-bottom:.5px solid var(--border)}
+.principles-intro{margin-bottom:4rem;max-width:720px}
+.principles-intro .t-label{margin-bottom:1.5rem}
+.principles-intro h2{font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;line-height:1.18;letter-spacing:-.01em;color:var(--ink);margin-bottom:1.5rem}
+.principles-intro p{font-family:var(--serif);font-size:1.1rem;line-height:1.78;color:var(--gray)}
+.principle-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border)}
+.principle{background:var(--cream);padding:2.5rem 2rem}
+.principle .num{font-family:var(--cond);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:1rem}
+.principle h3{font-family:var(--serif);font-size:1.3rem;font-weight:400;line-height:1.2;color:var(--ink);margin-bottom:.9rem}
+.principle p{font-family:var(--serif);font-size:.98rem;line-height:1.68;color:var(--gray)}
+
+/* DAY — the thirteen exercises */
+.day{padding:7rem 0}
+.day-intro{margin-bottom:4rem;max-width:760px}
+.day-intro .t-label{margin-bottom:1.5rem}
+.day-intro h2{font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;line-height:1.18;letter-spacing:-.01em;color:var(--ink);margin-bottom:1.5rem}
+.day-intro p{font-family:var(--serif);font-size:1.1rem;line-height:1.78;color:var(--gray);margin-bottom:1.2rem}
+.day-intro p:last-child{margin-bottom:0}
+.ex-list{display:grid;grid-template-columns:1fr;gap:0;border-top:.5px solid var(--border)}
+.ex{display:grid;grid-template-columns:90px 110px 1fr 90px;gap:2rem;padding:1.6rem 0;border-bottom:.5px solid var(--border);align-items:center}
+.ex-num{font-family:var(--cond);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.ex-time{font-family:var(--sans);font-size:12px;color:var(--lgray);letter-spacing:.06em}
+.ex-title{font-family:var(--serif);font-size:1.15rem;font-weight:500;color:var(--ink);line-height:1.35}
+.ex-title em{font-style:italic;color:var(--gray);font-weight:400;font-size:.95rem;display:block;margin-top:2px}
+.ex-dur{font-family:var(--sans);font-size:11px;color:var(--lgray);letter-spacing:.06em;text-align:right;text-transform:uppercase}
+.ex.break{background:var(--orange-p)}
+.ex.break .ex-title{color:var(--orange-d);font-style:italic;font-weight:400}
+
+/* CLOSE-READ feature */
+.feature{padding:7rem 0;background:var(--dark);color:#C4B49A;position:relative;overflow:hidden}
+.feature::before{content:'';position:absolute;bottom:-20%;right:-10%;width:50vw;height:50vw;background:radial-gradient(circle,#2A1E10 0%,transparent 65%);pointer-events:none}
+.feature-inner{max-width:960px;margin:0 auto;padding:0 2rem;position:relative;z-index:1}
+.feature .t-label{color:var(--orange);margin-bottom:1.5rem}
+.feature h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.14;letter-spacing:-.01em;color:#FFF;margin-bottom:1.8rem}
+.feature p{font-family:var(--serif);font-size:1.15rem;line-height:1.78;color:#C4B49A;margin-bottom:1.5rem}
+.feature p:last-of-type{margin-bottom:0}
+.feature .quote{border-left:3px solid var(--orange);padding:1rem 0 1rem 1.8rem;margin:2.5rem 0;font-family:var(--serif);font-size:1.3rem;line-height:1.5;font-style:italic;color:#FFF}
+.feature .cite{font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#998877}
+
+/* WHO */
+.who{padding:7rem 0;border-bottom:.5px solid var(--border)}
+.who-grid{display:grid;grid-template-columns:1fr;gap:5rem;align-items:start;max-width:720px;margin:0 auto}
+.who-col .t-label{margin-bottom:1.2rem}
+.who-col h3{font-family:var(--serif);font-size:1.8rem;font-weight:400;line-height:1.2;color:var(--ink);margin-bottom:1.5rem}
+.who-col ul{list-style:none}
+.who-col li{font-family:var(--serif);font-size:1.02rem;line-height:1.72;color:var(--gray);padding:.9rem 0;border-bottom:.5px solid var(--border);display:flex;gap:.9rem;align-items:flex-start}
+.who-col li .pip{width:5px;height:5px;background:var(--orange);border-radius:50%;flex-shrink:0;margin-top:9px}
+.who-col.no li .pip{background:var(--lgray)}
+
+/* SCHEDULE */
+.schedule{padding:7rem 0;background:var(--stone)}
+.schedule-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.schedule-left .t-label{margin-bottom:1.2rem}
+.schedule-left h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1.14;letter-spacing:-.01em;color:var(--ink);margin-bottom:2rem}
+.schedule-left p{font-family:var(--serif);font-size:1.1rem;line-height:1.78;color:var(--gray);margin-bottom:1.5rem}
+.schedule-right{background:var(--cream);border:.5px solid var(--border);padding:3rem}
+.schedule-right h3{font-family:var(--cond);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:1.5rem}
+.schedule-right h4{font-family:var(--serif);font-size:1.4rem;font-weight:400;color:var(--ink);line-height:1.2;margin-bottom:.4rem}
+.schedule-right .sub{font-family:var(--serif);font-size:1rem;color:var(--lgray);font-style:italic;margin-bottom:2rem}
+.sched-facts{list-style:none;margin-bottom:2.5rem}
+.sched-facts li{display:flex;justify-content:space-between;padding:.9rem 0;border-bottom:.5px solid var(--border);gap:1rem}
+.sched-facts li:last-child{border-bottom:none}
+.sched-facts .label{font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--lgray);padding-top:5px;white-space:nowrap}
+.sched-facts .val{font-family:var(--serif);font-size:1.05rem;color:var(--ink);text-align:right;line-height:1.4}
+.schedule-right .btn-primary{width:100%;text-align:center}
+
+/* APPLY */
+.apply{padding:8rem 0;background:var(--cream);text-align:center;border-top:.5px solid var(--border)}
+.apply-inner{max-width:720px;margin:0 auto;padding:0 2rem}
+.apply .t-label{margin-bottom:1.5rem}
+.apply h2{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:400;line-height:1.14;letter-spacing:-.01em;color:var(--ink);margin-bottom:1.5rem}
+.apply p{font-family:var(--serif);font-size:1.15rem;line-height:1.76;color:var(--gray);margin-bottom:2.5rem}
+.apply .small{font-size:1rem;color:var(--lgray);margin-top:2.5rem;margin-bottom:0}
+
+/* FOOTER */
+.foot{padding:4rem 0 3rem;background:#120B04;color:#998877}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.foot-logo{font-family:var(--cond);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#FFF;margin-bottom:1rem}
+.foot p{font-family:var(--serif);font-size:1rem;line-height:1.7;color:#998877;max-width:40ch}
+.foot h5{font-family:var(--cond);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#C4B49A;margin-bottom:1rem}
+.foot ul{list-style:none}
+.foot ul li{font-family:var(--sans);font-size:13px;padding:.4rem 0}
+.foot ul li a{color:#998877;text-decoration:none;transition:color .2s}
+.foot ul li a:hover{color:#FFF}
+.foot-base{border-top:.5px solid #2A1E10;padding-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-family:var(--sans);font-size:11px;color:#665544;letter-spacing:.06em}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+@media (max-width:980px){
+  .principle-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .nav-links{display:none}
+  .positioning-grid,.who-grid,.schedule-grid{grid-template-columns:1fr;gap:3rem}
+  .positioning-right{padding-top:0}
+  .principle-grid{grid-template-columns:1fr}
+  .ex{grid-template-columns:50px 1fr;gap:1rem}
+  .ex-time,.ex-dur{grid-column:1/3;font-size:11px;color:var(--lgray)}
+  .ex-time{order:2}
+  .ex-title{grid-column:2/3}
+  .foot-grid{grid-template-columns:1fr;gap:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Phnom Penh Ad School</a>
+    <ul class="nav-links">
+      <li><a href="#principles">The principles</a></li>
+      <li><a href="#day">The day</a></li>
+      <li><a href="#who">Who it's for</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+    </ul>
+    <a href="#apply" class="nav-cta">Book a seat</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ornament"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">The Copy Shop  ·  One day  ·  Thirteen exercises  ·  Twice a week from March 2027</div>
+    <h1 class="hero-headline">A one-day workshop for people who <em>write.</em></h1>
+    <p class="hero-sub">Thirteen exercises in a single day. Read the canon closely. Write under constraint. Defend the line in front of the room. A writing day built around the standard, not the tool — for professional writers, marketers, planners and anyone whose job is sentences.</p>
+    <div class="hero-actions">
+      <a href="#apply" class="btn-primary">Book a seat</a>
+      <a href="#day" class="btn-ghost">See the day</a>
+    </div>
+    <div class="hero-chips">
+      <span class="chip"><strong>7+ hours</strong> · 09:00 — 16:20</span>
+      <span class="chip"><strong>13 exercises</strong></span>
+      <span class="chip"><strong>10 seats</strong> per day</span>
+      <span class="chip"><strong>Twice weekly</strong> from March 2027</span>
+    </div>
+  </div>
+</section>
+
+<!-- COHORT BAR -->
+<div class="cohort-bar">
+  <span class="t-label">Now running</span>
+  <strong>Twice weekly from March 2027 · ten seats per day · open to the public</strong>
+  <a href="#schedule">See upcoming dates ↗</a>
+</div>
+
+<!-- POSITIONING -->
+<section class="positioning">
+  <div class="site">
+    <div class="positioning-grid">
+      <div class="positioning-left">
+        <div class="t-label">What the Copy Shop is</div>
+        <h2 class="positioning-headline">A day about sentences. Written by hand. Read aloud. Defended in front of the room.</h2>
+      </div>
+      <div class="positioning-right">
+        <p>The Copy Shop is a <strong>single-day workshop</strong> that treats writing as a craft, not a content category. It is run for ten people at a time, in a room with pens, paper, and walls to pin work to.</p>
+        <p>You will not learn a framework. You will read the canon closely, write under constraint, defend your lines in front of a room that is reading them with you, and discover — most likely by lunch — that your copy is clearer when you stop trying to sound clever.</p>
+        <div class="pull-quote">
+          <p>"The most dangerous writer in any room isn't the cleverest one. It is the one who knows exactly what they mean — and has the courage to say it."</p>
+        </div>
+        <p>The day is built around four principles — truth, wit, non-clutter, and register — and runs through thirteen exercises, from a close read of a canonical print advertisement to a written response to a live brief brought in by the facilitator.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="principles" id="principles">
+  <div class="site">
+    <div class="principles-intro">
+      <div class="t-label">The four principles</div>
+      <h2>Truth. Wit. Non-clutter. Register.</h2>
+      <p>Every exercise in the day serves one or more of these four. They are pinned to the wall for the duration. They are the four questions the room asks of every line that is read aloud.</p>
+    </div>
+    <div class="principle-grid">
+      <div class="principle">
+        <div class="num">Principle 01</div>
+        <h3>Truth</h3>
+        <p>Does the line say something the reader will recognise as true, even when they did not know they knew it? The sincerity test. The first thing the room asks of any line read aloud.</p>
+      </div>
+      <div class="principle">
+        <div class="num">Principle 02</div>
+        <h3>Wit</h3>
+        <p>Not jokes. Not wordplay. The economy of saying something exactly, so that the reader feels the shape of the thought as they read it. Wit earns the second sentence.</p>
+      </div>
+      <div class="principle">
+        <div class="num">Principle 03</div>
+        <h3>Non-clutter</h3>
+        <p>Every sentence either does work or is cut. The copy that survives the day is the copy that has been emptied of the words the writer kept because they liked them.</p>
+      </div>
+      <div class="principle">
+        <div class="num">Principle 04</div>
+        <h3>Register</h3>
+        <p>The voice is never bigger than the reader's attention. You cannot shout louder than the page. The voice that holds a reader is the voice that sounds like one person talking to another about something that matters.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE DAY -->
+<section class="day" id="day">
+  <div class="site">
+    <div class="day-intro">
+      <div class="t-label">The day, start to finish</div>
+      <h2>Thirteen exercises. One day. The room stays on paper.</h2>
+      <p>No laptops. No slides. No breakout rooms over coffee. The day runs on paper, pens, and walls to pin work to. Lunch is brought in. The room does not leave the room.</p>
+      <p>The facilitator writes alongside the cohort. Every exercise is read aloud. Every line that goes on the wall belongs to the writer who wrote it.</p>
+    </div>
+    <div class="ex-list">
+      <div class="ex"><div class="ex-num">Ex 01</div><div class="ex-time">09:00</div><div class="ex-title">Welcome &amp; standard<em>The four principles. The four rules of the room.</em></div><div class="ex-dur">15 min</div></div>
+      <div class="ex"><div class="ex-num">Ex 02</div><div class="ex-time">09:15</div><div class="ex-title">A close reading of a canonical piece of print copy<em>The installer of the standard for the day.</em></div><div class="ex-dur">30 min</div></div>
+      <div class="ex"><div class="ex-num">Ex 03</div><div class="ex-time">09:45</div><div class="ex-title">A headline-writing drill under constraint<em>Many lines, one product, labelled by type.</em></div><div class="ex-dur">45 min</div></div>
+      <div class="ex"><div class="ex-num">Ex 04</div><div class="ex-time">10:30</div><div class="ex-title">A structured audience worksheet<em>Who are we talking to? What do they need to believe? What will they do?</em></div><div class="ex-dur">30 min</div></div>
+      <div class="ex break"><div class="ex-num">Break</div><div class="ex-time">11:00</div><div class="ex-title">Tea, water, air</div><div class="ex-dur">15 min</div></div>
+      <div class="ex"><div class="ex-num">Ex 05</div><div class="ex-time">11:15</div><div class="ex-title">A strategic framing exercise<em>What is moving the brand forward? What is holding it back?</em></div><div class="ex-dur">30 min</div></div>
+      <div class="ex"><div class="ex-num">Ex 06</div><div class="ex-time">11:45</div><div class="ex-title">A reader-assumption audit<em>Everything we are assuming about the reader. Everything we have no right to assume.</em></div><div class="ex-dur">30 min</div></div>
+      <div class="ex break"><div class="ex-num">Lunch</div><div class="ex-time">12:20</div><div class="ex-title">Lunch together · brought into the room</div><div class="ex-dur">45 min</div></div>
+      <div class="ex"><div class="ex-num">Ex 07</div><div class="ex-time">13:05</div><div class="ex-title">A product-description exercise, read aloud<em>Describe the product to someone who has never seen one.</em></div><div class="ex-dur">30 min</div></div>
+      <div class="ex"><div class="ex-num">Ex 08</div><div class="ex-time">13:35</div><div class="ex-title">A silent editing exercise<em>Your own line, stripped of every word that does no work.</em></div><div class="ex-dur">30 min</div></div>
+      <div class="ex"><div class="ex-num">Ex 09</div><div class="ex-time">14:05</div><div class="ex-title">A written response to a live brief<em>A real brief. A written response, in your register. Pinned to the wall.</em></div><div class="ex-dur">30 min</div></div>
+      <div class="ex break"><div class="ex-num">Break</div><div class="ex-time">14:35</div><div class="ex-title">Tea, water, air</div><div class="ex-dur">15 min</div></div>
+      <div class="ex"><div class="ex-num">Ex 10</div><div class="ex-time">14:50</div><div class="ex-title">The first crit · a structured critique protocol<em>The four rules of the room read aloud. The first critique.</em></div><div class="ex-dur">30 min</div></div>
+      <div class="ex"><div class="ex-num">Ex 11</div><div class="ex-time">15:20</div><div class="ex-title">A register test<em>Read your own line in someone else's voice. Then fix.</em></div><div class="ex-dur">30 min</div></div>
+      <div class="ex"><div class="ex-num">Ex 12</div><div class="ex-time">15:50</div><div class="ex-title">A closing reading round<em>Each writer reads the one line they want on the wall at the end.</em></div><div class="ex-dur">30 min</div></div>
+      <div class="ex"><div class="ex-num">Ex 13</div><div class="ex-time">16:20</div><div class="ex-title">End<em>Doors open. The day is done. No homework.</em></div><div class="ex-dur">—</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="who" id="who">
+  <div class="site">
+    <div class="who-grid">
+      <div class="who-col yes">
+        <div class="t-label">Who the Copy Shop is for</div>
+        <h3>People who already write for a living — and want a day about sentences.</h3>
+        <ul>
+          <li><span class="pip"></span><span>Copywriters, content writers and brand writers.</span></li>
+          <li><span class="pip"></span><span>Marketers and marketing managers who approve copy and want to know what they are approving.</span></li>
+          <li><span class="pip"></span><span>Planners, strategists, and PR practitioners whose work is sentences first.</span></li>
+          <li><span class="pip"></span><span>Business owners who write their own emails, pitches, and About pages.</span></li>
+          <li><span class="pip"></span><span>Journalists and editors who want a day on the commercial register.</span></li>
+          <li><span class="pip"></span><span>Anyone who writes for work and has stopped getting better at it.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="schedule" id="schedule">
+  <div class="site">
+    <div class="schedule-grid">
+      <div class="schedule-left">
+        <div class="t-label">Now running</div>
+        <h2>Twice weekly from March 2027.</h2>
+        <p>From the first week of March 2027, The Copy Shop runs <strong>twice a week</strong> — one weekday and one Saturday. Ten seats per day. Dates are released a month at a time; seats fill in the order replies arrive.</p>
+        <p>To reserve a seat, send a one-line email saying which date you want and what you write for a living. If the day is full we hold the next-available date for you.</p>
+        <p>Private team cohorts of up to ten people from a single company can be booked on any date; write to the same address.</p>
+      </div>
+      <div class="schedule-right">
+        <h3>The Copy Shop · one day</h3>
+        <h4>From March 2027</h4>
+        <div class="sub">Twice weekly · one weekday + one Saturday</div>
+        <ul class="sched-facts">
+          <li><span class="label">Hours</span><span class="val">09:00 – 16:20</span></li>
+          <li><span class="label">Length</span><span class="val">7+ hours · 13 exercises</span></li>
+          <li><span class="label">Seats</span><span class="val">10 per day</span></li>
+          <li><span class="label">Format</span><span class="val">In person · Phnom Penh</span></li>
+          <li><span class="label">Includes</span><span class="val">Materials · lunch ·<br>printed reading sheets</span></li>
+          <li><span class="label">Booking</span><span class="val">By email,<br>one line</span></li>
+        </ul>
+        <a href="#apply" class="btn-primary">Book a seat</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="apply" id="apply">
+  <div class="apply-inner">
+    <div class="t-label">Book a seat</div>
+    <h2>One line. One date. The seat is held when I reply.</h2>
+    <p>Send an email with the date you want and what you write for a living. If the day is full I will hold the next-available date for you. Payment is settled on confirmation.</p>
+    <a href="mailto:hello@phnompenhadschool.com?subject=The%20Copy%20Shop%20%E2%80%94%20Seat%20request" class="btn-primary">Email to book a seat</a>
+    <p class="small">hello@phnompenhadschool.com  ·  +855 95 811 770  ·  Phnom Penh, Cambodia</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="site">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">Phnom Penh Ad School</div>
+        <p>The only creative school in Southeast Asia built for working practitioners. Founded in Phnom Penh by Hisham Sahudin.</p>
+      </div>
+      <div>
+        <h5>Programmes</h5>
+        <ul>
+          <li><a href="creativity-barn.html">The Creativity Barn</a></li>
+          <li><a href="copy-shop.html">The Copy Shop</a></li>
+          <li><a href="index.html">The Creative Bento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:hello@phnompenhadschool.com">hello@phnompenhadschool.com</a></li>
+          <li>+855 95 811 770</li>
+          <li>Phnom Penh · Cambodia</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <div>© 2027 Phnom Penh Ad School. All rights reserved.</div>
+      <div>The standard does not flex.</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
